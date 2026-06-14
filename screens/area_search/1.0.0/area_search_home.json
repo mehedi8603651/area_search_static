@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "screenId": "area_search_home",
+  "root": {
+    "type": "safeArea",
+    "props": {
+      "bottom": true,
+      "left": true,
+      "right": true,
+      "top": true
+    },
+    "children": [
+      {
+        "type": "padding",
+        "props": {
+          "padding": {
+            "bottom": 16,
+            "left": 16,
+            "right": 16,
+            "top": 16
+          }
+        },
+        "children": [
+          {
+            "type": "column",
+            "props": {},
+            "children": [
+              {
+                "type": "heading",
+                "props": {
+                  "data": "Bangladesh Area Search"
+                },
+                "children": []
+              },
+              {
+                "type": "text",
+                "props": {
+                  "data": "Search divisions, districts, upazilas, and unions."
+                },
+                "children": []
+              },
+              {
+                "type": "sizedBox",
+                "props": {
+                  "height": 12
+                },
+                "children": []
+              },
+              {
+                "type": "searchInput",
+                "props": {
+                  "debounceMs": 250,
+                  "endpoint": "areas/search",
+                  "errorState": "area.error",
+                  "hint": "Type dhaka, sylhet, badda...",
+                  "label": "Search",
+                  "limit": 10,
+                  "limitParam": "limit",
+                  "method": "GET",
+                  "minLength": 2,
+                  "queryParam": "q",
+                  "requestId": "search_area_query",
+                  "stateKey": "area.query",
+                  "statusState": "area.status",
+                  "targetState": "area.results"
+                },
+                "children": []
+              },
+              {
+                "type": "sizedBox",
+                "props": {
+                  "height": 12
+                },
+                "children": []
+              },
+              {
+                "type": "stateBuilder",
+                "props": {
+                  "child": {
+                    "type": "column",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "text",
+                        "props": {
+                          "data": "Query: {{state.area.query}}"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "text",
+                        "props": {
+                          "data": "Status: {{state.area.status}}"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "text",
+                        "props": {
+                          "data": "{{state.area.error}}"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "repeat",
+                        "props": {
+                          "empty": {
+                            "type": "emptyState",
+                            "props": {
+                              "icon": "info",
+                              "message": "Type at least two characters to search.",
+                              "title": "No area found"
+                            },
+                            "children": []
+                          },
+                          "itemTemplate": {
+                            "type": "card",
+                            "props": {},
+                            "children": [
+                              {
+                                "type": "column",
+                                "props": {},
+                                "children": [
+                                  {
+                                    "type": "heading",
+                                    "props": {
+                                      "data": "{{item.name}}",
+                                      "level": 3
+                                    },
+                                    "children": []
+                                  },
+                                  {
+                                    "type": "text",
+                                    "props": {
+                                      "data": "{{item.type}}"
+                                    },
+                                    "children": []
+                                  },
+                                  {
+                                    "type": "text",
+                                    "props": {
+                                      "data": "{{item.code}}"
+                                    },
+                                    "children": []
+                                  },
+                                  {
+                                    "type": "text",
+                                    "props": {
+                                      "data": "Latitude: {{item.lat}}"
+                                    },
+                                    "children": []
+                                  },
+                                  {
+                                    "type": "text",
+                                    "props": {
+                                      "data": "Longitude: {{item.lon}}"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "limit": 100,
+                          "source": "{{state.area.results.items}}",
+                          "spacing": 8
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "secondaryButton",
+                        "props": {
+                          "action": {
+                            "type": "search.loadMore",
+                            "props": {
+                              "cursorParam": "cursor",
+                              "endpoint": "areas/search",
+                              "errorState": "area.error",
+                              "hasMorePath": "hasMore",
+                              "itemsPath": "items",
+                              "limit": 10,
+                              "limitParam": "limit",
+                              "method": "GET",
+                              "nextCursorPath": "nextCursor",
+                              "queryParam": "q",
+                              "queryState": "area.query",
+                              "requestId": "search_area_query_load_more",
+                              "statusState": "area.status",
+                              "targetState": "area.results"
+                            }
+                          },
+                          "label": "Load more"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  "keys": [
+                    "area.query",
+                    "area.results",
+                    "area.status",
+                    "area.error"
+                  ]
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

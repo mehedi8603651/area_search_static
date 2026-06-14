@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "provider": "static",
+  "miniProgramId": "area_search",
+  "latestVersion": "1.0.0",
+  "screenFormat": "mp",
+  "screenSchemaVersion": 1,
+  "updatedAtUtc": "2026-06-14T12:39:33.798908Z",
+  "releasePath": "metadata/releases/area_search/1.0.0.json"
+}

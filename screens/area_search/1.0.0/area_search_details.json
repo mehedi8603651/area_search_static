@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "screenId": "area_search_details",
+  "root": {
+    "type": "column",
+    "props": {},
+    "children": [
+      {
+        "type": "heading",
+        "props": {
+          "data": "Area Search details"
+        },
+        "children": []
+      },
+      {
+        "type": "text",
+        "props": {
+          "data": "This screen proves Mp navigation without host app route code. Add real settings, claim history, support, or account details here."
+        },
+        "children": []
+      },
+      {
+        "type": "card",
+        "props": {},
+        "children": [
+          {
+            "type": "column",
+            "props": {},
+            "children": [
+              {
+                "type": "heading",
+                "props": {
+                  "data": "Next customization"
+                },
+                "children": []
+              },
+              {
+                "type": "text",
+                "props": {
+                  "data": "Replace the preview copy with your production model."
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "secondaryButton",
+        "props": {
+          "action": {
+            "type": "navigation.popScreen",
+            "props": {}
+          },
+          "label": "Back"
+        },
+        "children": []
+      }
+    ]
+  }
+}

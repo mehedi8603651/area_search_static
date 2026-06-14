@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "provider": "static",
+  "miniProgramId": "area_search",
+  "version": "1.0.0",
+  "screenFormat": "mp",
+  "screenSchemaVersion": 1,
+  "publishedAtUtc": "2026-06-14T12:39:33.798908Z",
+  "artifacts": {
+    "manifestPath": "manifests/area_search/versions/1.0.0.json",
+    "latestManifestPath": "manifests/area_search/latest.json",
+    "screensBasePath": "screens/area_search/1.0.0/",
+    "assetsBasePath": "assets/area_search/1.0.0/"
+  }
+}
